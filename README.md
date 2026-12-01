@@ -23,6 +23,7 @@ meowdoku-solver/
 ├── model.py    # Core types (Position, Grid) and grid validation (grid_valid)
 ├── loader.py   # Parse a text grid into a color matrix (load_grid_from_text)
 ├── solver.py   # Backtracking solver with MRV heuristic (solve)
+├── display.py  # Terminal visualization of the solved grid (display_solution)
 └── README.md
 ```
 
