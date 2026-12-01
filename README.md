@@ -1,8 +1,8 @@
 # Meowdoku Solver
 
-A pure Python solver for the logic puzzle **Meowdoku** (a variant of *Queens* / *Star Battle*).
+A Python solver for the logic puzzle **Meowdoku** (a variant of *Queens* / *Star Battle*).
 
-Given an `N × N` grid divided into `N` colored regions, the program automatically finds the exact position of every cat.
+Given an `N × N` grid divided into `N` colored regions (from a text file or directly from a game screenshot), the program automatically finds the exact position of every cat.
 
 ---
 
@@ -22,8 +22,10 @@ On an `N × N` grid with `N` distinct colors:
 meowdoku-solver/
 ├── model.py    # Core types (Position, Grid) and grid validation (grid_valid)
 ├── loader.py   # Parse a text grid into a color matrix (load_grid_from_text)
+├── vision.py   # Extract a color grid from a screenshot (.png, .jpg, .heic)
 ├── solver.py   # Backtracking solver with MRV heuristic (solve)
 ├── display.py  # Terminal visualization of the solved grid (display_solution)
+├── main.py     # CLI entry point (image or text file -> solved grid)
 └── README.md
 ```
 
@@ -44,4 +46,16 @@ A `10 × 10` grid is solved in under a millisecond with zero external dependenci
 
 ## Requirements
 
-- **Python 3.9+** (no external libraries required for this first version).
+- **Python 3.9+**
+- **Pillow**, **NumPy**, and **SciPy** (for screenshot parsing in `vision.py`; `solver.py` itself has zero external dependencies)
+- **macOS `sips`** (built-in) for `.HEIC` screenshots
+
+---
+
+## Usage
+
+```bash
+python3 main.py path/to/screenshot.heic
+# or from a text grid:
+python3 main.py path/to/grid.txt
+```
