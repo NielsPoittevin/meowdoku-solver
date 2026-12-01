@@ -1,4 +1,4 @@
-# 🐱 Meowdoku Solver
+# Meowdoku Solver
 
 A pure Python solver for the logic puzzle **Meowdoku** (a variant of *Queens* / *Star Battle*).
 
@@ -44,45 +44,3 @@ A `10 × 10` grid is solved in under a millisecond with zero external dependenci
 ## Requirements
 
 - **Python 3.9+** (no external libraries required for this first version).
-
----
-
-## Usage Example
-
-```python
-from loader import load_grid_from_text
-from solver import solve
-
-text = """
-AABB
-ACCB
-CCDB
-DDDD
-"""
-
-grid = load_grid_from_text(text)
-solution = solve(grid)
-
-if solution is not None:
-    print("Cat positions:", sorted(solution))
-else:
-    print("No solution found.")
-```
-
-Expected output:
-
-```text
-Cat positions: [(0, 1), (1, 3), (2, 0), (3, 2)]
-```
-
----
-
-## Roadmap
-
-- [x] Grid data model and validation (`model.py`)
-- [x] Text grid loader (`loader.py`)
-- [x] Backtracking solver with MRV heuristic (`solver.py`)
-- [ ] Independent solution verifier and test suite (`tests.py`)
-- [ ] Terminal visualization of the solved grid (`display.py`)
-- [ ] Automatic grid extraction from screenshots (`vision.py`)
-- [ ] Overlay solution markers on the original screenshot (`main.py`)
