@@ -20,12 +20,13 @@ On an `N × N` grid with `N` distinct colors:
 
 ```text
 meowdoku-solver/
-├── model.py    # Core types (Position, Grid) and grid validation (grid_valid)
-├── loader.py   # Parse a text grid into a color matrix (load_grid_from_text)
-├── vision.py   # Extract a color grid from a screenshot (.png, .jpg, .heic)
-├── solver.py   # Backtracking solver with MRV heuristic (solve)
-├── display.py  # Terminal visualization of the solved grid (display_solution)
-├── main.py     # CLI entry point (image or text file -> solved grid)
+├── model.py          # Core types (Position, Grid) and grid validation (grid_valid)
+├── loader.py         # Parse a text grid into a color matrix (load_grid_from_text)
+├── vision.py         # Extract a color grid from a screenshot (.png, .jpg, .heic)
+├── solver.py         # Backtracking solver with MRV heuristic (solve)
+├── display.py        # Terminal visualization of the solved grid (display_solution)
+├── main.py           # CLI entry point (image or text file -> solved grid)
+├── requirements.txt  # Python dependencies for screenshot parsing
 └── README.md
 ```
 
@@ -49,6 +50,10 @@ A `10 × 10` grid is solved in under a millisecond with zero external dependenci
 - **Python 3.9+**
 - **Pillow**, **NumPy**, and **SciPy** (for screenshot parsing in `vision.py`; `solver.py` itself has zero external dependencies)
 - **macOS `sips`** (built-in) for `.HEIC` screenshots
+
+```bash
+pip install -r requirements.txt
+```
 
 ---
 
