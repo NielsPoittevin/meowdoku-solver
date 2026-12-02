@@ -33,8 +33,6 @@ meowdoku-solver/
 ├── display.py        # Terminal visualization of the solved grid (display_solution)
 ├── main.py           # CLI entry point (image or text file -> solved grid)
 ├── requirements.txt  # Python dependencies for screenshot parsing
-├── assets/
-│   └── demo.webp     # Usage demo animation
 └── README.md
 ```
 
