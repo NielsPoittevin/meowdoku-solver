@@ -6,6 +6,12 @@ Given an `N × N` grid divided into `N` colored regions (from a text file or dir
 
 ---
 
+## Demo
+
+![Meowdoku Solver demo](assets/demo.webp)
+
+---
+
 ## Game Rules
 
 On an `N × N` grid with `N` distinct colors:
@@ -27,6 +33,8 @@ meowdoku-solver/
 ├── display.py        # Terminal visualization of the solved grid (display_solution)
 ├── main.py           # CLI entry point (image or text file -> solved grid)
 ├── requirements.txt  # Python dependencies for screenshot parsing
+├── assets/
+│   └── demo.webp     # Usage demo animation
 └── README.md
 ```
 
