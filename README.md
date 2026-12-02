@@ -8,7 +8,7 @@ Given an `N × N` grid divided into `N` colored regions (from a text file or dir
 
 ## Demo
 
-![Meowdoku Solver demo](assets/demo.webp)
+<img width="1200" height="780" alt="demo" src="https://github.com/user-attachments/assets/18f2a129-44fa-4734-8965-3c0a2fd15f4d" />
 
 ---
 
