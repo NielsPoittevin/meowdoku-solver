@@ -47,9 +47,8 @@ A `10 × 10` grid is solved in under a millisecond with zero external dependenci
 
 ## Requirements
 
-- **Python 3.9+**
-- **Pillow**, **NumPy**, and **SciPy** (for screenshot parsing in `vision.py`; `solver.py` itself has zero external dependencies)
-- **macOS `sips`** (built-in) for `.HEIC` screenshots
+- **Python 3.9+** (works on **Windows, Linux, and macOS**)
+- **Pillow**, **pillow-heif**, **NumPy**, and **SciPy** (for screenshot parsing in `vision.py`; `solver.py` itself has zero external dependencies)
 
 ```bash
 pip install -r requirements.txt

@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+import os
+
 from model import Grid, Palette, Position, RGBColor
 
 RESET = "\033[0m"
+
+# Enable ANSI escape sequences in legacy Windows cmd.exe consoles
+if os.name == "nt":
+    os.system("")
 
 # Fallback pastel palette used when solving from a text grid (no screenshot RGB available)
 DEFAULT_PALETTE: list[RGBColor] = [

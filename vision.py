@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from os.path import join
+from shutil import which
 from subprocess import DEVNULL, run
 from tempfile import TemporaryDirectory
 
@@ -12,6 +13,15 @@ from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.ndimage import binary_closing
 
 from model import Grid, Palette, grid_valid
+
+# Enable cross-platform HEIC/HEIF support via pillow-heif when installed
+try:
+    from pillow_heif import register_heif_opener
+
+    register_heif_opener()
+    HAS_PILLOW_HEIF = True
+except ImportError:
+    HAS_PILLOW_HEIF = False
 
 # Image segmentation tuning constants
 SATURATION_THRESHOLD = 25   # Minimum (max RGB - min RGB) to distinguish colored tiles from neutral background
@@ -27,16 +37,29 @@ def _compute_saturation(arr: ndarray) -> ndarray:
 
 
 def load_image(path: str) -> Image.Image:
-    """Load an image file (.png, .jpg, or macOS .heic/.heif) as an RGB PIL Image.
+    """Load an image file (.png, .jpg, or .heic/.heif) as an RGB PIL Image.
+
+    Uses `pillow-heif` for cross-platform HEIC/HEIF support, and falls back to
+    macOS's built-in `sips` utility if `pillow-heif` is not installed.
 
     Args:
         path: Path to the screenshot file.
 
     Returns:
         Loaded image converted to RGB mode.
+
+    Raises:
+        RuntimeError: If a HEIC/HEIF file is provided without `pillow-heif` or `sips`.
     """
-    if path.lower().endswith((".heic", ".heif")):
-        # Convert Apple HEIC screenshots to PNG temporarily using macOS's built-in `sips`
+    is_heic = path.lower().endswith((".heic", ".heif"))
+
+    if is_heic and not HAS_PILLOW_HEIF:
+        if which("sips") is None:
+            raise RuntimeError(
+                "Cannot open HEIC/HEIF image: install 'pillow-heif' "
+                "(pip install pillow-heif) or convert the image to PNG."
+            )
+        # Fallback on macOS when pillow-heif is not installed
         with TemporaryDirectory() as tmp_dir:
             tmp_png = join(tmp_dir, "converted.png")
             run(
